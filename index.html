@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Кафе БЕГЕМОТ</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="main-wrapper">
+
+    <header>
+        <div class="logo-container">
+            <img src="logo.png" alt="Бегемот">
+        </div>
+        <nav>
+            <button onclick="nav('home')" class="nav-btn">🍩 Меню</button>
+
+            <div id="guest-panel">
+                <button onclick="nav('login')" class="nav-btn outline">Войти</button>
+                <button onclick="nav('register')" class="nav-btn">Регистрация</button>
+            </div>
+
+            <div id="user-panel" style="display: none;">
+                <span id="username-display"></span>
+                <button onclick="nav('admin')" id="admin-btn" style="display:none;" class="nav-btn admin">⚙️ Админка</button>
+                <button onclick="logout()" class="nav-btn logout">Выйти</button>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+
+        <section id="screen-home" class="screen active fade-in">
+            <div class="welcome-banner">
+                <div>
+                    <h1>Уютное место!</h1>
+                    <p>Самые вкусные десерты в городе.</p>
+                </div>
+                <div class="sticker">😋</div>
+            </div>
+
+            <div class="filters">
+                <button class="filter-btn active" onclick="filterCategory('all')">Все</button>
+                <button class="filter-btn" onclick="filterCategory('кофе')">☕ Кофе</button>
+                <button class="filter-btn" onclick="filterCategory('сладости')">🥐 Сладости</button>
+                <button class="filter-btn" onclick="filterCategory('десерты')">🍰 Десерты</button>
+            </div>
+
+            <div class="menu-grid" id="menu-container">
+                </div>
+        </section>
+
+        <section id="screen-login" class="screen fade-in">
+            <div class="card-form">
+                <h2>👋 С возвращением!</h2>
+                <input type="text" id="login-user" placeholder="Логин">
+                <input type="password" id="login-pass" placeholder="Пароль">
+                <button class="big-btn" onclick="login()">Войти</button>
+                <p onclick="nav('register')" class="link-text">Нет аккаунта? Создать</p>
+            </div>
+        </section>
+
+        <section id="screen-register" class="screen fade-in">
+            <div class="card-form">
+                <h2>✨ Новый друг!</h2>
+                <p class="hint">Аккаунт сохранится в файле data_users</p>
+                <input type="text" id="reg-user" placeholder="Придумай логин">
+                <input type="password" id="reg-pass" placeholder="Придумай пароль">
+                <button class="big-btn orange" onclick="register()">Создать аккаунт</button>
+                <button class="big-btn white" onclick="nav('login')">Отмена</button>
+            </div>
+        </section>
+
+        <section id="screen-admin" class="screen fade-in">
+            <div class="card-form wide">
+                <h2>👨‍🍳 Добавить блюдо</h2>
+                <div class="form-grid">
+                    <input type="text" id="new-title" placeholder="Название">
+                    <select id="new-cat">
+                        <option value="кофе">Кофе</option>
+                        <option value="сладости">Сладости</option>
+                        <option value="десерты">Десерты</option>
+                    </select>
+                    <input type="text" id="new-price" placeholder="Цена (только цифры)">
+                    <input type="text" id="new-img" placeholder="Ссылка на картинку (URL)">
+                    <textarea id="new-desc" placeholder="Вкусное описание..."></textarea>
+                </div>
+                <button class="big-btn orange" onclick="addDish()">Сохранить в меню</button>
+            </div>
+        </section>
+
+        <section id="screen-detail" class="screen fade-in">
+            <button class="back-btn" onclick="nav('home')">⬅ Назад</button>
+            <div class="detail-card">
+                <img id="d-img" src="" alt="">
+                <div class="detail-info">
+                    <span id="d-cat" class="badge">Категория</span>
+                    <h1 id="d-title">Название</h1>
+                    <p id="d-desc">Описание</p>
+                    <div class="price-tag" id="d-price">0 ₸</div>
+                    <button class="big-btn green" onclick="makeOrder()">ЗАКАЗАТЬ</button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        Проект кафе "Бегемот" | 2024
+    </footer>
+</div>
+
+<script src="data_users.js"></script>
+<script src="data_dishes.js"></script>
+<script src="app.js"></script>
+
+</body>
+</html>
